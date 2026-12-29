@@ -48,12 +48,13 @@ function load_db_config(): array {
         return null;
     };
 
+    // Explicit DB_* settings win; otherwise use the MYSQL* names Railway's MySQL provides.
     return [
-        'host'    => $resolve('DB_HOST'),
-        'port'    => $resolve('DB_PORT') ?? '3306',
-        'name'    => $resolve('DB_NAME'),
-        'user'    => $resolve('DB_USER'),
-        'pass'    => $resolve('DB_PASS'),
+        'host'    => $resolve('DB_HOST') ?? $resolve('MYSQLHOST'),
+        'port'    => $resolve('DB_PORT') ?? $resolve('MYSQLPORT') ?? '3306',
+        'name'    => $resolve('DB_NAME') ?? $resolve('MYSQLDATABASE'),
+        'user'    => $resolve('DB_USER') ?? $resolve('MYSQLUSER'),
+        'pass'    => $resolve('DB_PASS') ?? $resolve('MYSQLPASSWORD'),
         'charset' => $resolve('DB_CHARSET') ?? 'utf8mb4',
     ];
 }
