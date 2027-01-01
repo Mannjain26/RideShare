@@ -60,10 +60,14 @@ $current_year = date('Y');
       <div>
         <h3 class="text-xs font-bold uppercase tracking-widest text-[#FFC531] mb-4 font-['Sora']">Account</h3>
         <ul class="space-y-2.5 text-sm text-[#E5DFD1]">
-          <li><a href="/login.php"      class="hover:text-[#FF6B4A] transition-colors">Sign In</a></li>
-          <li><a href="/register.php"   class="hover:text-[#FF6B4A] transition-colors">Create Account</a></li>
-          <li><a href="/dashboard.php"  class="hover:text-[#FF6B4A] transition-colors">My Dashboard</a></li>
-          <li><a href="/profile.php"    class="hover:text-[#FF6B4A] transition-colors">Profile & Vehicles</a></li>
+          <?php if (function_exists('is_logged_in') && is_logged_in()): ?>
+            <li><a href="/dashboard.php"  class="hover:text-[#FF6B4A] transition-colors">My Dashboard</a></li>
+            <li><a href="/profile.php"    class="hover:text-[#FF6B4A] transition-colors">Profile & Vehicles</a></li>
+            <li><a href="/logout.php"     class="hover:text-[#FF6B4A] transition-colors">Sign Out</a></li>
+          <?php else: ?>
+            <li><a href="/login.php"      class="hover:text-[#FF6B4A] transition-colors">Sign In</a></li>
+            <li><a href="/register.php"   class="hover:text-[#FF6B4A] transition-colors">Create Account</a></li>
+          <?php endif; ?>
         </ul>
       </div>
 
