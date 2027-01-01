@@ -1,4 +1,4 @@
- <?php
+<?php
 /**
  * driver-logs.php — Driver trip & pickup log
  * Lists every confirmed, completed, or cancelled booking across the driver's rides.
